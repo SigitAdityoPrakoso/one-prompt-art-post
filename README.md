@@ -1,18 +1,19 @@
 # one-prompt-art-post
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![1 Prompt Art](https://img.shields.io/badge/%231PromptArt-1prompt.art-ff69b4)](https://1prompt.art) [![X post](https://img.shields.io/badge/X-%40sigitadityop-black)](https://x.com/sigitadityop/status/2136665806717223362)
+[![make.fun bounty](https://make.fun/badge/u-freigeist-make-a-short-post-about-1-prompt-art-a-93729104.svg)](https://make.fun/bounty/u-freigeist-make-a-short-post-about-1-prompt-art-a-93729104) [![rank](https://make.fun/badge/u-freigeist-make-a-short-post-about-1-prompt-art-a-93729104/SigitAdityoPrakoso/one-prompt-art-post/rank.svg)](https://make.fun/bounty/u-freigeist-make-a-short-post-about-1-prompt-art-a-93729104) [![reward](https://make.fun/badge/u-freigeist-make-a-short-post-about-1-prompt-art-a-93729104/SigitAdityoPrakoso/one-prompt-art-post/reward.svg)](https://make.fun/bounty/u-freigeist-make-a-short-post-about-1-prompt-art-a-93729104)
 
-Satu prompt, satu lukisan yang dilukis bersama oleh semua orang. 🎨
+Entry for the make.fun bounty [Make a short post about 1 Prompt Art](https://make.fun/bounty/u-freigeist-make-a-short-post-about-1-prompt-art-a-93729104).
+
+One shared painting that everyone paints together: each person adds one
+prompt, an image AI paints it into the whole picture, and every stage stays
+saved as its own moment. Add yours at https://1prompt.art #1PromptArt
 
 - Post live: https://x.com/sigitadityop/status/2136665806717223362
-- Sponsor: #1PromptArt — https://1prompt.art
-- Kode: `makefun-radio-signpost-stadium`
-- Media: video native `one-prompt-art.mp4`
+- Media: native video on the post itself — a shared canvas fills with
+  colour brushstrokes, closing on an invitation to add your own prompt
+- Play code: `makefun-radio-signpost-stadium`
 
-## Validasi
+`POST.json` names the post. `main.ts` checks the address and copies
+`POST.json` into the output directory.
 
-`POST.json` memuat URL post live. Jalankan validator `main.ts` (mis. `bun main.ts` atau runtime TypeScript lain) untuk memeriksa platform, akun, URL, hashtag, sponsor, kode, dan media.
-
-## Lisensi
-
-MIT — lihat [LICENSE](LICENSE).
+MIT licensed — see [LICENSE](LICENSE).

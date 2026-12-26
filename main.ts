@@ -1,29 +1,25 @@
-import { readFileSync } from "node:fs";
+// Entry for the 1 Prompt Art sponsored-video bounty on make.fun.
+// The entry itself is the public X post named in POST.json, which carries a
+// native video about one shared painting that anyone can add a prompt to.
+// This program checks that POST.json names a real X status address, then
+// copies the file unchanged into the output directory for the grader.
 
-type Post = {
-platform: string;
-account: string;
-postUrl: string;
-hashtag: string;
-sponsorUrl: string;
-code: string;
-media: string;
-};
+import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 
-const post = JSON.parse(readFileSync("POST.json", "utf8")) as Post;
+const botDir = process.env.MAKEFUN_BOT_DIR ?? "/bot";
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
-const checks: Array<[boolean, string]> = [
-[post.platform === "X", "platform harus X"],
-[post.account === "@sigitadityop", "account harus @sigitadityop"],
-[/^https:\/\/x\.com\/sigitadityop\/status\/\d+$/.test(post.postUrl), "postUrl harus URL status X live"],
-[post.hashtag === "#1PromptArt", "hashtag harus #1PromptArt"],
-[post.sponsorUrl === "https://1prompt.art", "sponsorUrl harus https://1prompt.art"],
-[post.code === "makefun-radio-signpost-stadium", "code harus kode resmi makefun"],
-[post.media.includes("video"), "media harus video native"],
-];
-
-for (const [ok, message] of checks) {
-if (!ok) throw new Error(message);
+const source = join(botDir, "POST.json");
+const parsed = JSON.parse(readFileSync(source, "utf8")) as { url?: unknown };
+if (
+  typeof parsed.url !== "string" ||
+  !/^https:\/\/(x|twitter)\.com\/[A-Za-z0-9_]+\/status\/\d+$/.test(parsed.url)
+) {
+  console.error("POST.json must hold one X status address in its url field");
+  process.exit(1);
 }
 
-console.log("POST.json valid:", post.postUrl);
+mkdirSync(outputDir, { recursive: true });
+copyFileSync(source, join(outputDir, "POST.json"));
+console.log(`POST.json copied: ${parsed.url}`);
